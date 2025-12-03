@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisitPlanner AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_PLACES_API_KEY&libraries=places"></script>
+</head>
+<body>
+    <header>
+        <h1>VisitPlanner AI</h1>
+        <p>Rekomendasi Tempat Wisata Otomatis dari Lokasi Anda</p>
+    </header>
+    
+    <main>
+        <button id="getLocationBtn">Dapatkan Rekomendasi Wisata</button>
+        <div id="filters">
+            <label>Kategori: 
+                <select id="category">
+                    <option value="tourist_attraction">Wisata Umum</option>
+                    <option value="restaurant">Kuliner</option>
+                    <option value="museum">Museum</option>
+                    <option value="park">Taman</option>
+                </select>
+            </label>
+            <label>Jarak (km): <input type="number" id="radius" value="5" min="1" max="50"></label>
+        </div>
+        
+        <div id="map" style="height: 400px; width: 100%;"></div>
+        
+        <div id="recommendations">
+            <h2>Rekomendasi Tempat Wisata</h2>
+            <ul id="placesList"></ul>
+        </div>
+
+        <!-- Form untuk ulasan -->
+        <div id="reviewForm" style="display:none;">
+            <h3>Tulis Ulasan</h3>
+            <input type="text" id="reviewText" placeholder="Tulis ulasan" style="width: 100%; padding: 10px;">
+            <button id="submitReview" style="padding: 10px 20px; margin-top: 10px;">Kirim</button>
+        </div>
+    </main>
+    
+    <script src="script.js"></script>
+</body>
+</html>
